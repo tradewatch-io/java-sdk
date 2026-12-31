@@ -7,14 +7,18 @@ package io.tradewatch.client.resources.crypto;
 import io.tradewatch.client.core.ClientOptions;
 import io.tradewatch.client.core.RequestOptions;
 import io.tradewatch.client.resources.crypto.requests.CryptoConvertRequest;
+import io.tradewatch.client.resources.crypto.requests.CryptoGetHistoricalOhlcRequest;
+import io.tradewatch.client.resources.crypto.requests.CryptoGetHistoricalTicksRequest;
 import io.tradewatch.client.resources.crypto.requests.CryptoGetInsightsRequest;
 import io.tradewatch.client.resources.crypto.requests.CryptoGetQuoteRequest;
 import io.tradewatch.client.resources.crypto.requests.CryptoGetQuotesRequest;
 import io.tradewatch.client.resources.crypto.requests.CryptoGetSymbolsRequest;
 import io.tradewatch.client.types.CryptoConversion;
 import io.tradewatch.client.types.CryptoExchangesList;
+import io.tradewatch.client.types.CursorPageTCustomizedHistoricalRawTick;
 import io.tradewatch.client.types.CursorPageTCustomizedNewsOut;
 import io.tradewatch.client.types.CursorPageTCustomizedSymbolsOutFull;
+import io.tradewatch.client.types.HistoricalOhlcResponse;
 import io.tradewatch.client.types.LastQuote;
 import io.tradewatch.client.types.LastQuotes;
 import java.lang.String;
@@ -163,5 +167,37 @@ public class CryptoClient {
   public CursorPageTCustomizedNewsOut getInsights(CryptoGetInsightsRequest request,
       RequestOptions requestOptions) {
     return this.rawClient.getInsights(request, requestOptions).body();
+  }
+
+  /**
+   * Get historical OHLC candles for a symbol in a selected resolution and time range.
+   */
+  public HistoricalOhlcResponse getHistoricalOhlc(String symbol,
+      CryptoGetHistoricalOhlcRequest request) {
+    return this.rawClient.getHistoricalOhlc(symbol, request).body();
+  }
+
+  /**
+   * Get historical OHLC candles for a symbol in a selected resolution and time range.
+   */
+  public HistoricalOhlcResponse getHistoricalOhlc(String symbol,
+      CryptoGetHistoricalOhlcRequest request, RequestOptions requestOptions) {
+    return this.rawClient.getHistoricalOhlc(symbol, request, requestOptions).body();
+  }
+
+  /**
+   * Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+   */
+  public CursorPageTCustomizedHistoricalRawTick getHistoricalTicks(String symbol,
+      CryptoGetHistoricalTicksRequest request) {
+    return this.rawClient.getHistoricalTicks(symbol, request).body();
+  }
+
+  /**
+   * Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+   */
+  public CursorPageTCustomizedHistoricalRawTick getHistoricalTicks(String symbol,
+      CryptoGetHistoricalTicksRequest request, RequestOptions requestOptions) {
+    return this.rawClient.getHistoricalTicks(symbol, request, requestOptions).body();
   }
 }

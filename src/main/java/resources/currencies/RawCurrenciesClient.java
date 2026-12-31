@@ -14,13 +14,17 @@ import io.tradewatch.client.core.TradewatchApiException;
 import io.tradewatch.client.core.TradewatchApiHttpResponse;
 import io.tradewatch.client.errors.UnprocessableEntityError;
 import io.tradewatch.client.resources.currencies.requests.CurrenciesConvertRequest;
+import io.tradewatch.client.resources.currencies.requests.CurrenciesGetHistoricalOhlcRequest;
+import io.tradewatch.client.resources.currencies.requests.CurrenciesGetHistoricalTicksRequest;
 import io.tradewatch.client.resources.currencies.requests.CurrenciesGetInsightsRequest;
 import io.tradewatch.client.resources.currencies.requests.CurrenciesGetQuoteRequest;
 import io.tradewatch.client.resources.currencies.requests.CurrenciesGetQuotesRequest;
 import io.tradewatch.client.resources.currencies.requests.CurrenciesGetSymbolsRequest;
 import io.tradewatch.client.types.Conversion;
+import io.tradewatch.client.types.CursorPageTCustomizedHistoricalRawTick;
 import io.tradewatch.client.types.CursorPageTCustomizedNewsOut;
 import io.tradewatch.client.types.CursorPageTCustomizedSymbolsOutFull;
+import io.tradewatch.client.types.HistoricalOhlcResponse;
 import io.tradewatch.client.types.LastQuote;
 import io.tradewatch.client.types.LastQuotes;
 import java.io.IOException;
@@ -379,4 +383,125 @@ public class RawCurrenciesClient {
                 throw new TradewatchApiException("Network error executing HTTP request", e);
               }
             }
-          }
+
+            /**
+             * Get historical OHLC candles for a symbol in a selected resolution and time range.
+             */
+            public TradewatchApiHttpResponse<HistoricalOhlcResponse> getHistoricalOhlc(
+                String symbol, CurrenciesGetHistoricalOhlcRequest request) {
+              return getHistoricalOhlc(symbol,request,null);
+            }
+
+            /**
+             * Get historical OHLC candles for a symbol in a selected resolution and time range.
+             */
+            public TradewatchApiHttpResponse<HistoricalOhlcResponse> getHistoricalOhlc(
+                String symbol, CurrenciesGetHistoricalOhlcRequest request,
+                RequestOptions requestOptions) {
+              HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
+
+                .addPathSegments("currencies")
+                .addPathSegment(symbol)
+                .addPathSegments("ohlc");QueryStringMapper.addQueryParameter(httpUrl, "resolution", request.getResolution(), false);
+                QueryStringMapper.addQueryParameter(httpUrl, "start", request.getStart(), false);
+                QueryStringMapper.addQueryParameter(httpUrl, "end", request.getEnd(), false);
+                if (requestOptions != null) {
+                  requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                    httpUrl.addQueryParameter(_key, _value);
+                  } );
+                }
+                Request.Builder _requestBuilder = new Request.Builder()
+                  .url(httpUrl.build())
+                  .method("GET", null)
+                  .headers(Headers.of(clientOptions.headers(requestOptions)))
+                  .addHeader("Accept", "application/json");
+                Request okhttpRequest = _requestBuilder.build();
+                OkHttpClient client = clientOptions.httpClient();
+                if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+                  client = clientOptions.httpClientWithTimeout(requestOptions);
+                }
+                try (Response response = client.newCall(okhttpRequest).execute()) {
+                  ResponseBody responseBody = response.body();
+                  String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                  if (response.isSuccessful()) {
+                    return new TradewatchApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, HistoricalOhlcResponse.class), response);
+                  }
+                  try {
+                    if (response.code() == 422) {
+                      throw new UnprocessableEntityError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    }
+                  }
+                  catch (JsonProcessingException ignored) {
+                    // unable to map error response, throwing generic error
+                  }
+                  Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                  throw new TradewatchApiApiException("Error with status code " + response.code(), response.code(), errorBody, response);
+                }
+                catch (IOException e) {
+                  throw new TradewatchApiException("Network error executing HTTP request", e);
+                }
+              }
+
+              /**
+               * Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+               */
+              public TradewatchApiHttpResponse<CursorPageTCustomizedHistoricalRawTick> getHistoricalTicks(
+                  String symbol, CurrenciesGetHistoricalTicksRequest request) {
+                return getHistoricalTicks(symbol,request,null);
+              }
+
+              /**
+               * Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+               */
+              public TradewatchApiHttpResponse<CursorPageTCustomizedHistoricalRawTick> getHistoricalTicks(
+                  String symbol, CurrenciesGetHistoricalTicksRequest request,
+                  RequestOptions requestOptions) {
+                HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
+
+                  .addPathSegments("currencies")
+                  .addPathSegment(symbol)
+                  .addPathSegments("ticks");QueryStringMapper.addQueryParameter(httpUrl, "start", request.getStart(), false);
+                  QueryStringMapper.addQueryParameter(httpUrl, "end", request.getEnd(), false);
+                  if (request.getCursor().isPresent()) {
+                    QueryStringMapper.addQueryParameter(httpUrl, "cursor", request.getCursor().get(), false);
+                  }
+                  if (request.getLimit().isPresent()) {
+                    QueryStringMapper.addQueryParameter(httpUrl, "limit", request.getLimit().get(), false);
+                  }
+                  if (requestOptions != null) {
+                    requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                      httpUrl.addQueryParameter(_key, _value);
+                    } );
+                  }
+                  Request.Builder _requestBuilder = new Request.Builder()
+                    .url(httpUrl.build())
+                    .method("GET", null)
+                    .headers(Headers.of(clientOptions.headers(requestOptions)))
+                    .addHeader("Accept", "application/json");
+                  Request okhttpRequest = _requestBuilder.build();
+                  OkHttpClient client = clientOptions.httpClient();
+                  if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+                    client = clientOptions.httpClientWithTimeout(requestOptions);
+                  }
+                  try (Response response = client.newCall(okhttpRequest).execute()) {
+                    ResponseBody responseBody = response.body();
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                      return new TradewatchApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, CursorPageTCustomizedHistoricalRawTick.class), response);
+                    }
+                    try {
+                      if (response.code() == 422) {
+                        throw new UnprocessableEntityError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                      }
+                    }
+                    catch (JsonProcessingException ignored) {
+                      // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    throw new TradewatchApiApiException("Error with status code " + response.code(), response.code(), errorBody, response);
+                  }
+                  catch (IOException e) {
+                    throw new TradewatchApiException("Network error executing HTTP request", e);
+                  }
+                }
+              }
