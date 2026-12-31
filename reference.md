@@ -183,7 +183,8 @@ Get the last quote tick for the provided symbols.
 client.currencies().getQuotes(
     CurrenciesGetQuotesRequest
         .builder()
-        .symbols("symbols")
+        .symbols("EURUSD,GBPUSD")
+        .precision(4)
         .build()
 );
 ```
@@ -250,7 +251,7 @@ Get the last quote tick for the provided symbol.
 client.currencies().getQuote(
     CurrenciesGetQuoteRequest
         .builder()
-        .symbol("EUR-USD")
+        .symbol("EURUSD")
         .precision(4)
         .build()
 );
@@ -444,6 +445,185 @@ client.currencies().getInsights(
 </dl>
 </details>
 
+<details><summary><code>client.currencies.getHistoricalOhlc(symbol) -> HistoricalOhlcResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.currencies().getHistoricalOhlc(
+    "EURUSD",
+    CurrenciesGetHistoricalOhlcRequest
+        .builder()
+        .resolution(HistoricalDataResolution.VALUE86400)
+        .start(1797206400)
+        .end(1797552000)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resolution:** `HistoricalDataResolution` — Resolution in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Integer` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `Integer` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.currencies.getHistoricalTicks(symbol) -> CursorPageTCustomizedHistoricalRawTick</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.currencies().getHistoricalTicks(
+    "EURUSD",
+    CurrenciesGetHistoricalTicksRequest
+        .builder()
+        .start(1797345000)
+        .end(1797345060)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Integer` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `Integer` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `Optional<String>` — Cursor for the next page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Optional<Integer>` — The number of ticks per page.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## crypto
 <details><summary><code>client.crypto.convert(from, to) -> CryptoConversion</code></summary>
 <dl>
@@ -598,7 +778,7 @@ Get the last quote tick for the provided symbols.
 client.crypto().getQuotes(
     CryptoGetQuotesRequest
         .builder()
-        .symbols("BTC-USD,ETH-USD")
+        .symbols("BTCUSD,SOLUSD")
         .precision(2)
         .build()
 );
@@ -666,7 +846,7 @@ Get the last quote tick for the provided symbol.
 client.crypto().getQuote(
     CryptoGetQuoteRequest
         .builder()
-        .symbol("BTC-USD")
+        .symbol("BTCUSD")
         .precision(2)
         .build()
 );
@@ -860,6 +1040,185 @@ client.crypto().getInsights(
 </dl>
 </details>
 
+<details><summary><code>client.crypto.getHistoricalOhlc(symbol) -> HistoricalOhlcResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.crypto().getHistoricalOhlc(
+    "BTCUSD",
+    CryptoGetHistoricalOhlcRequest
+        .builder()
+        .resolution(HistoricalDataResolution.VALUE86400)
+        .start(1797206400)
+        .end(1797552000)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resolution:** `HistoricalDataResolution` — Resolution in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Integer` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `Integer` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.crypto.getHistoricalTicks(symbol) -> CursorPageTCustomizedHistoricalRawTick</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.crypto().getHistoricalTicks(
+    "BTCUSD",
+    CryptoGetHistoricalTicksRequest
+        .builder()
+        .start(1797345000)
+        .end(1797345060)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Integer` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `Integer` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `Optional<String>` — Cursor for the next page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Optional<Integer>` — The number of ticks per page.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## indices
 <details><summary><code>client.indices.getQuotes() -> LastQuotes</code></summary>
 <dl>
@@ -891,7 +1250,8 @@ Get the last quote tick for the provided symbols.
 client.indices().getQuotes(
     IndicesGetQuotesRequest
         .builder()
-        .symbols("symbols")
+        .symbols("SP500,NAS100")
+        .precision(2)
         .build()
 );
 ```
@@ -958,7 +1318,7 @@ Get the last quote tick for the provided symbol.
 client.indices().getQuote(
     IndicesGetQuoteRequest
         .builder()
-        .symbol("DJI")
+        .symbol("SP500")
         .precision(2)
         .build()
 );
@@ -1152,6 +1512,185 @@ client.indices().getInsights(
 </dl>
 </details>
 
+<details><summary><code>client.indices.getHistoricalOhlc(symbol) -> HistoricalOhlcResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.indices().getHistoricalOhlc(
+    "SP500",
+    IndicesGetHistoricalOhlcRequest
+        .builder()
+        .resolution(HistoricalDataResolution.VALUE86400)
+        .start(1797206400)
+        .end(1797552000)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resolution:** `HistoricalDataResolution` — Resolution in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Integer` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `Integer` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.indices.getHistoricalTicks(symbol) -> CursorPageTCustomizedHistoricalRawTick</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.indices().getHistoricalTicks(
+    "SP500",
+    IndicesGetHistoricalTicksRequest
+        .builder()
+        .start(1797345000)
+        .end(1797345060)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Integer` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `Integer` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `Optional<String>` — Cursor for the next page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Optional<Integer>` — The number of ticks per page.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## stocks
 <details><summary><code>client.stocks.getQuotes() -> LastQuotes</code></summary>
 <dl>
@@ -1183,7 +1722,8 @@ Get the last quote tick for the provided symbols.
 client.stocks().getQuotes(
     StocksGetQuotesRequest
         .builder()
-        .symbols("symbols")
+        .symbols("AAPL,MSFT")
+        .precision(2)
         .build()
 );
 ```
@@ -1250,7 +1790,8 @@ Get the last quote tick for the provided symbol.
 client.stocks().getQuote(
     StocksGetQuoteRequest
         .builder()
-        .symbol("symbol")
+        .symbol("AAPL")
+        .precision(2)
         .build()
 );
 ```
@@ -1707,8 +2248,8 @@ Get market holidays. It takes half-days into account.
 client.stocks().getMarketHolidays(
     StocksGetMarketHolidaysRequest
         .builder()
-        .start("2026-02-17")
-        .end("2026-02-24")
+        .start("2026-02-20")
+        .end("2026-02-27")
         .mic("XNYS")
         .build()
 );
@@ -1827,12 +2368,12 @@ Get historical OHLC candles for a symbol in a selected resolution and time range
 
 ```java
 client.stocks().getHistoricalOhlc(
-    "symbol",
+    "AAPL",
     StocksGetHistoricalOhlcRequest
         .builder()
-        .resolution(HistoricalDataResolution.VALUE5)
-        .start(1)
-        .end(1)
+        .resolution(HistoricalDataResolution.VALUE86400)
+        .start(1797206400)
+        .end(1797552000)
         .build()
 );
 ```
@@ -1913,11 +2454,11 @@ Get raw historical ticks for a symbol in a selected time range using cursor pagi
 
 ```java
 client.stocks().getHistoricalTicks(
-    "symbol",
+    "AAPL",
     StocksGetHistoricalTicksRequest
         .builder()
-        .start(1)
-        .end(1)
+        .start(1797345000)
+        .end(1797345060)
         .build()
 );
 ```
@@ -2009,7 +2550,8 @@ Get the last quote tick for the provided symbols.
 client.commodities().getQuotes(
     CommoditiesGetQuotesRequest
         .builder()
-        .symbols("symbols")
+        .symbols("GOLD,BRENT")
+        .precision(2)
         .build()
 );
 ```
@@ -2299,6 +2841,185 @@ Get list of available commodity types
 ```java
 client.commodities().getTypes();
 ```
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.commodities.getHistoricalOhlc(symbol) -> HistoricalOhlcResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.commodities().getHistoricalOhlc(
+    "GOLD",
+    CommoditiesGetHistoricalOhlcRequest
+        .builder()
+        .resolution(HistoricalDataResolution.VALUE86400)
+        .start(1797206400)
+        .end(1797552000)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resolution:** `HistoricalDataResolution` — Resolution in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Integer` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `Integer` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.commodities.getHistoricalTicks(symbol) -> CursorPageTCustomizedHistoricalRawTick</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.commodities().getHistoricalTicks(
+    "GOLD",
+    CommoditiesGetHistoricalTicksRequest
+        .builder()
+        .start(1797345000)
+        .end(1797345060)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Integer` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `Integer` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `Optional<String>` — Cursor for the next page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Optional<Integer>` — The number of ticks per page.
+    
 </dd>
 </dl>
 </dd>

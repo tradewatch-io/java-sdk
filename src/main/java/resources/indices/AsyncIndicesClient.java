@@ -6,14 +6,19 @@ package io.tradewatch.client.resources.indices;
 
 import io.tradewatch.client.core.ClientOptions;
 import io.tradewatch.client.core.RequestOptions;
+import io.tradewatch.client.resources.indices.requests.IndicesGetHistoricalOhlcRequest;
+import io.tradewatch.client.resources.indices.requests.IndicesGetHistoricalTicksRequest;
 import io.tradewatch.client.resources.indices.requests.IndicesGetInsightsRequest;
 import io.tradewatch.client.resources.indices.requests.IndicesGetQuoteRequest;
 import io.tradewatch.client.resources.indices.requests.IndicesGetQuotesRequest;
 import io.tradewatch.client.resources.indices.requests.IndicesGetSymbolsRequest;
+import io.tradewatch.client.types.CursorPageTCustomizedHistoricalRawTick;
 import io.tradewatch.client.types.CursorPageTCustomizedNewsOut;
 import io.tradewatch.client.types.CursorPageTCustomizedSymbolsOutFull;
+import io.tradewatch.client.types.HistoricalOhlcResponse;
 import io.tradewatch.client.types.LastQuote;
 import io.tradewatch.client.types.LastQuotes;
+import java.lang.String;
 import java.util.concurrent.CompletableFuture;
 
 public class AsyncIndicesClient {
@@ -123,5 +128,37 @@ public class AsyncIndicesClient {
   public CompletableFuture<CursorPageTCustomizedNewsOut> getInsights(
       IndicesGetInsightsRequest request, RequestOptions requestOptions) {
     return this.rawClient.getInsights(request, requestOptions).thenApply(response -> response.body());
+  }
+
+  /**
+   * Get historical OHLC candles for a symbol in a selected resolution and time range.
+   */
+  public CompletableFuture<HistoricalOhlcResponse> getHistoricalOhlc(String symbol,
+      IndicesGetHistoricalOhlcRequest request) {
+    return this.rawClient.getHistoricalOhlc(symbol, request).thenApply(response -> response.body());
+  }
+
+  /**
+   * Get historical OHLC candles for a symbol in a selected resolution and time range.
+   */
+  public CompletableFuture<HistoricalOhlcResponse> getHistoricalOhlc(String symbol,
+      IndicesGetHistoricalOhlcRequest request, RequestOptions requestOptions) {
+    return this.rawClient.getHistoricalOhlc(symbol, request, requestOptions).thenApply(response -> response.body());
+  }
+
+  /**
+   * Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+   */
+  public CompletableFuture<CursorPageTCustomizedHistoricalRawTick> getHistoricalTicks(String symbol,
+      IndicesGetHistoricalTicksRequest request) {
+    return this.rawClient.getHistoricalTicks(symbol, request).thenApply(response -> response.body());
+  }
+
+  /**
+   * Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+   */
+  public CompletableFuture<CursorPageTCustomizedHistoricalRawTick> getHistoricalTicks(String symbol,
+      IndicesGetHistoricalTicksRequest request, RequestOptions requestOptions) {
+    return this.rawClient.getHistoricalTicks(symbol, request, requestOptions).thenApply(response -> response.body());
   }
 }
